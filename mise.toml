@@ -27,18 +27,33 @@ run = "pnpm run build"
 description = "Serve dist/ locally"
 run = "pnpm run preview"
 
+[tasks.fmt]
+description = "Format all files. Pass --check to only check"
+run = "pnpm exec oxfmt"
+
 [tasks.check]
 description = "Type-check Svelte and TypeScript"
 run = "pnpm run check"
 
 [tasks.lint]
-description = "Lint GitHub workflows"
-run = "jactionlint"
+description = "Lint the design system (ESLint with @shadcn/lint) and GitHub workflows"
+run = ["pnpm exec eslint .", "jactionlint"]
 
 [tasks.ci]
 description = "Run all checks and build"
-run = [{ task = "install" }, { task = "check" }, { task = "lint" }, { task = "build" }]
+run = [
+  { task = "install" },
+  { task = "fmt", args = ["--check"] },
+  { task = "check" },
+  { task = "lint" },
+  { task = "build" },
+]
+
+# New tool versions take effect only in a fresh mise process, so pnpm and ci run through `mise exec` / `mise run`.
+[tasks.upgrade]
+description = "Bump mise tools to their newest release (majors included) and npm packages within their ranges, then run ci"
+run = ["mise upgrade --bump --no-global --no-prune", "mise exec -- pnpm update", "mise run ci"]
 
 [tasks.lock-interactions]
-description = "Limit repo interactions to collaborators for 6 months (GitHub maximum)"
+description = "Limit repo interactions to collaborators for 6 months (GitHub maximum). Needs a logged-in gh"
 run = "gh api --method PUT repos/albertsko/lukaszw/interaction-limits -f limit=collaborators_only -f expiry=six_months"

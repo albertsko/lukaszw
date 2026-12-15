@@ -4,7 +4,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 const basePath = process.env.BASE_PATH // Set in mise.toml [env], the single source of truth for env vars.
-if (!basePath) throw new Error('BASE_PATH is not set. Run commands through mise, e.g. `mise run dev`.')
+if (!basePath)
+  throw new Error('BASE_PATH is not set. Run commands through mise, e.g. `mise run dev`.')
 
 export default defineConfig({
   base: basePath,
