@@ -1,0 +1,44 @@
+[settings]
+auto_install = false
+minimum_release_age = "7d"
+
+[tools]
+node = "26.14.0"
+pnpm = "12.28.0"
+"github:jdx/jactionlint" = "2.2.0"
+
+# Single source of truth for env vars. Vite inlines every `VITE_*` value into the public bundle, so never put secrets here.
+[env]
+BASE_PATH = "/lukaszw/"
+
+[tasks.install]
+description = "Install dependencies from the lockfile"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.dev]
+description = "Start the Vite dev server"
+run = "pnpm run dev"
+
+[tasks.build]
+description = "Build the static site into dist/"
+run = "pnpm run build"
+
+[tasks.preview]
+description = "Serve dist/ locally"
+run = "pnpm run preview"
+
+[tasks.check]
+description = "Type-check Svelte and TypeScript"
+run = "pnpm run check"
+
+[tasks.lint]
+description = "Lint GitHub workflows"
+run = "jactionlint"
+
+[tasks.ci]
+description = "Run all checks and build"
+run = [{ task = "install" }, { task = "check" }, { task = "lint" }, { task = "build" }]
+
+[tasks.lock-interactions]
+description = "Limit repo interactions to collaborators for 6 months (GitHub maximum)"
+run = "gh api --method PUT repos/albertsko/lukaszw/interaction-limits -f limit=collaborators_only -f expiry=six_months"
