@@ -31,7 +31,7 @@ Static site built with Vite, Svelte 5, TypeScript, Tailwind CSS v4, and shadcn-s
 - `mise.toml` is the only source of tool versions, env vars, and tasks. Do not add a `packageManager` field or `.nvmrc`.
 - Run every command through mise. `vite.config.ts` fails without `BASE_PATH`.
 - Vite puts every `VITE_*` value into the public bundle. Never put secrets in env vars.
-- mise tools and npm packages must be at least 7 days old (`mise.toml` and `pnpm-workspace.yaml`). Do not lower this.
+- mise tools and npm packages must be at least 7 days old (`minimum_release_age` and `pnpm_config_minimum_release_age` in `mise.toml`). Do not lower this.
 - Upgrade npm major versions by hand, one at a time.
 - ESLint runs only `@shadcn/lint` (`eslint.config.js`). Fix design system errors instead of disabling rules. `src/lib/components/ui/` has relaxed rules (see `eslint.config.js`).
 - Add other linters or a test framework only when the code needs them.
@@ -44,6 +44,6 @@ Static site built with Vite, Svelte 5, TypeScript, Tailwind CSS v4, and shadcn-s
 
 ### This file
 
-- `CLAUDE.md` is a symlink to `AGENTS.md`.
+- There is no `CLAUDE.md`. Claude Code reads `AGENTS.md` directly. If a `CLAUDE.md` exists, Claude Code reads it instead of `AGENTS.md`.
 - Update the Commands table when `mise.toml` tasks change.
 - Write each list item on one line.

@@ -1,2 +1,0 @@
-# Wait 7 days (in minutes) after an npm release before installing it. Matches `minimum_release_age` in mise.toml.
-minimumReleaseAge: 10080

@@ -10,6 +10,8 @@ pnpm = "12.28.0"
 # Single source of truth for env vars. Vite inlines every `VITE_*` value into the public bundle, so never put secrets here.
 [env]
 BASE_PATH = "/lukaszw/"
+# npm packages must be at least 7 days old (in minutes), matching `minimum_release_age` above.
+pnpm_config_minimum_release_age = "10080"
 
 [tasks.install]
 description = "Install dependencies from the lockfile"

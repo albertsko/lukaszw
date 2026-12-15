@@ -29,7 +29,7 @@ mise run ci
 
 `mise run upgrade` bumps mise tools to their newest release, including major versions, and updates npm packages within their `package.json` ranges. Then it runs `ci`. Review the diff before you commit. Upgrade npm major versions by hand.
 
-mise tools and npm packages must be at least 7 days old. `minimum_release_age` in `mise.toml` and `minimumReleaseAge` in `pnpm-workspace.yaml` set this rule.
+mise tools and npm packages must be at least 7 days old. `minimum_release_age` and `pnpm_config_minimum_release_age` in `mise.toml` set this rule.
 
 ## Deployment
 
